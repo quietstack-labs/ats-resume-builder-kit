@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://quietstack-labs.github.io/ats-resume-builder-kit/sitemap.xml
