@@ -1,5 +1,8 @@
 # ATS Resume Builder
 
+💼 **Get the full kit:** [ATS Resume Builder & JD Keyword Scorer Kit ($15)](https://playmaster72.gumroad.com/l/ats-resume-builder-kit) — extra resume templates, keyword lists and step-by-step guide.
+
+
 A clean, ATS-safe resume builder that runs in your browser. Paste a job description and get a **live keyword match score**: it shows which of the job's keywords your resume covers and which are missing. Export a text-based PDF in one click. Nothing is uploaded and you don't need an account.
 
 **Live app:** https://quietstack-labs.github.io/ats-resume-builder-kit/
