@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS Resume Builder</title>
+<meta name="description" content="Free ATS-friendly resume builder with a live job description keyword match score, print-to-PDF and cover letter templates. Runs in your browser. Nothing is uploaded.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top no-print">
+  <div class="brand" id="brand">ATS Resume Builder</div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="resume" class="active">Resume</button>
+    <button role="tab" data-tab="cover">Cover letter</button>
+  </nav>
+  <div class="actions">
+    <button id="btn-print" type="button">Download PDF</button>
+    <button id="btn-save" type="button" class="secondary">Save JSON</button>
+    <label class="secondary file-btn">Load JSON<input id="file-load" type="file" accept=".json,application/json" hidden></label>
+    <button id="btn-text" type="button" class="secondary">Copy as text</button>
+    <button id="btn-sample" type="button" class="ghost">Sample</button>
+    <button id="btn-clear" type="button" class="ghost">Clear</button>
+  </div>
+</header>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+<main id="view-resume" class="layout">
+  <section class="editor no-print" aria-label="Resume editor">
+    <details open><summary>Contact</summary>
+      <div class="grid2">
+        <label>Full name<input data-b="name" autocomplete="name"></label>
+        <label>Headline / target title<input data-b="title"></label>
+        <label>Email<input data-b="email" type="email" autocomplete="email"></label>
+        <label>Phone<input data-b="phone" autocomplete="tel"></label>
+        <label>Location<input data-b="location" placeholder="City, Country or Remote"></label>
+        <label>Links (one per line)<textarea data-b="links" rows="2" placeholder="linkedin.com/in/you"></textarea></label>
+      </div>
+    </details>
+    <details open><summary>Summary</summary>
+      <textarea id="summary" rows="3" placeholder="2–3 lines naming the role you want and your strongest proof."></textarea>
+    </details>
+    <details open><summary>Experience</summary>
+      <div id="experience"></div>
+      <button type="button" class="secondary small" data-add="experience">+ Add experience</button>
+    </details>
+    <details><summary>Education</summary>
+      <div id="education"></div>
+      <button type="button" class="secondary small" data-add="education">+ Add education</button>
+    </details>
+    <details open><summary>Skills</summary>
+      <textarea id="skills" rows="3" placeholder="Comma or one per line. Use the job description's exact words."></textarea>
+    </details>
+    <details><summary>Projects</summary>
+      <div id="projects"></div>
+      <button type="button" class="secondary small" data-add="projects">+ Add project</button>
+    </details>
+    <details><summary>Certifications</summary>
+      <textarea id="certifications" rows="2" placeholder="One per line"></textarea>
+    </details>
+  </section>
+
+  <section class="preview-wrap" aria-label="Resume preview">
+    <div class="preview-bar no-print">
+      <label class="inline">Layout
+        <select id="layout"><option value="single">Single column (safest for ATS)</option><option value="two">Two column (modern)</option></select>
+      </label>
+      <label class="inline">Font
+        <select id="font"><option value="sans">Sans</option><option value="serif">Serif</option></select>
+      </label>
+    </div>
+    <article id="resume" class="page"></article>
+  </section>
+
+  <aside class="matcher no-print" aria-label="Job description keyword match">
+    <h2>Job match</h2>
+    <textarea id="jd" rows="9" placeholder="Paste the job description here to see which keywords your resume covers."></textarea>
+    <div class="score" id="score" hidden>
+      <div class="ring" id="ring"><span id="score-num">0</span></div>
+      <div><b id="score-band"></b><p class="muted" id="score-note"></p></div>
+    </div>
+    <div id="kw-missing" class="kw"></div>
+    <div id="kw-matched" class="kw"></div>
+    <h2>ATS check</h2>
+    <ul id="checks" class="checks"></ul>
+  </aside>
+</main>
+
+<main id="view-cover" class="cover-layout" hidden>
+  <section class="editor no-print">
+    <label>Template
+      <select id="cl-template"></select>
+    </label>
+    <div class="grid2">
+      <label>Company<input data-cl="company"></label>
+      <label>Role<input data-cl="role"></label>
+      <label>Hiring manager<input data-cl="manager" placeholder="Hiring Manager"></label>
+      <label>Years of experience<input data-cl="years"></label>
+      <label>Field<input data-cl="field" placeholder="B2B SaaS marketing"></label>
+      <label>Why this company<input data-cl="why"></label>
+    </div>
+    <label>Opening hook (story template)<input data-cl="hook"></label>
+    <label>Transferable skill (story template)<input data-cl="transferable"></label>
+    <p class="muted small">Your name, contact details, current title, top achievements and matched keywords come from your resume and job match. Edit the letter freely on the right.</p>
+    <button type="button" id="cl-generate">Regenerate letter</button>
+  </section>
+  <section class="preview-wrap">
+    <article class="page letter"><div id="cl-header" class="cl-header"></div><textarea id="cl-body" class="cl-body" spellcheck="true"></textarea><div id="cl-print" class="cl-print"></div></article>
+  </section>
+</main>
+
+<footer class="foot no-print">
+  <span>Everything stays in your browser. Nothing is uploaded.</span>
+  <a id="buy-link" href="#" target="_blank" rel="noopener">Get Pro templates + cover letter pack</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

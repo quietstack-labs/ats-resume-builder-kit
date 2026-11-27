@@ -1,0 +1,9 @@
+{
+  "name": "ats-resume-builder-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency ATS resume builder with job description keyword matching.",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "private": true,
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=18" }
+}
