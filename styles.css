@@ -96,6 +96,21 @@ summary { font-weight: 700; cursor: pointer; padding: 2px 0 8px; }
 .cl-body { width: 100%; min-height: 180mm; border: 1px dashed #ccc; background: #fff; color: #111; font: 11pt/1.55 Arial, Helvetica, sans-serif; padding: 6px; }
 .cl-print { display: none; white-space: pre-wrap; font: 11pt/1.55 Arial, Helvetica, sans-serif; }
 
+.pro-kit-panel { margin: 18px 16px 8px; padding: 18px 20px; border: 1px solid #d7dce5; border-radius: 10px; background: #f8fafc; color: #0f172a; }
+.pro-kit-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: start; max-width: 1180px; margin: 0 auto; }
+.pro-eyebrow { margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #047857; }
+.pro-kit-panel h2 { margin: 0 0 6px; font-size: 18px; }
+.pro-price { font-weight: 800; color: #047857; margin-left: 6px; }
+.pro-price s { color: #64748b; font-weight: 500; margin-right: 4px; }
+.kit-preview { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
+.kit-preview summary { cursor: pointer; font-weight: 700; font-size: 13px; }
+.pro-manifest { margin: 8px 0; font-size: 12.5px; color: #475569; line-height: 1.5; }
+.pro-excerpt { margin: 8px 0 0; padding: 10px 12px; border-left: 3px solid #047857; background: #fff; border-radius: 0 6px 6px 0; font-size: 12.5px; line-height: 1.5; color: #1e293b; }
+.pro-cta-col { display: flex; flex-direction: column; gap: 6px; min-width: 240px; }
+.pro-buy-btn { display: inline-block; text-align: center; padding: 11px 16px; border-radius: 8px; background: #0f172a; color: #fff; font-weight: 700; font-size: 13.5px; text-decoration: none; }
+.pro-buy-btn:hover { background: #1e293b; }
+@media (max-width: 760px) { .pro-kit-inner { grid-template-columns: 1fr; } }
+
 @media print {
   @page { size: A4; margin: 14mm 16mm; }
   body { background: #fff; }
