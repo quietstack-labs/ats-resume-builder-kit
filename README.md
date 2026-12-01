@@ -1,6 +1,5 @@
 # ATS Resume Builder
 
-💼 **Packaged on Gumroad:** [ATS Resume Builder & JD Keyword Scorer Kit ($15)](https://playmaster72.gumroad.com/l/ats-resume-builder-kit) — one-click packaged download that supports continued development.
 
 
 A clean, ATS-safe resume builder that runs in your browser. Paste a job description and get a **live keyword match score**: it shows which of the job's keywords your resume covers and which are missing. Export a text-based PDF in one click. Nothing is uploaded and you don't need an account.
